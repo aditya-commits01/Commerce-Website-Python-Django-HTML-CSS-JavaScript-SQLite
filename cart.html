@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Your cart | ShopEase{% endblock %}
+{% block content %}
+<h1>Your shopping cart</h1>
+{% if items %}
+<div class="cart-layout">
+  <section class="cart-items">
+    {% for item in items %}
+    <article class="cart-item">
+      {% if item.product.image_url %}
+        <img src="{{ item.product.image_url }}" alt="{{ item.product.name }}">
+      {% else %}
+        <div class="small-placeholder">No image</div>
+      {% endif %}
+      <div class="cart-item-info">
+        <h3>{{ item.product.name }}</h3>
+        <p>₹{{ item.product.price }} each</p>
+        <form class="quantity-form" method="post" action="{% url 'update_cart' item.product.pk %}">
+          {% csrf_token %}
+          <label>Quantity
+            <input type="number" name="quantity" min="1" max="{{ item.product.stock }}" value="{{ item.quantity }}">
+          </label>
+          <button class="secondary" type="submit">Update</button>
+        </form>
+        <form method="post" action="{% url 'remove_from_cart' item.product.pk %}">
+          {% csrf_token %}<button class="text-danger" type="submit">Remove</button>
+        </form>
+      </div>
+      <strong>₹{{ item.line_total }}</strong>
+    </article>
+    {% endfor %}
+  </section>
+  <aside class="summary-card">
+    <h2>Order summary</h2>
+    <div class="summary-row"><span>Subtotal</span><strong>₹{{ total }}</strong></div>
+    <div class="summary-row"><span>Shipping</span><span>Calculated separately</span></div>
+    <hr>
+    <div class="summary-row total"><span>Total</span><strong>₹{{ total }}</strong></div>
+    <a class="button full-width" href="{% url 'checkout' %}">Proceed to checkout</a>
+  </aside>
+</div>
+{% else %}
+<div class="empty-state">
+  <h2>Your cart is empty</h2>
+  <p>Explore the catalogue and add products to your cart.</p>
+  <a class="button" href="{% url 'home' %}">Browse products</a>
+</div>
+{% endif %}
+{% endblock %}

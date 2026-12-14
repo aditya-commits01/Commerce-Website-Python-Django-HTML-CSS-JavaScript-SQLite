@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}My orders | ShopEase{% endblock %}
+{% block content %}
+<h1>My orders</h1>
+{% if orders %}
+  {% for order in orders %}
+  <section class="order-card">
+    <div class="order-heading">
+      <div><h2>Order #{{ order.pk }}</h2><p class="muted">{{ order.created_at|date:"d M Y, H:i" }}</p></div>
+      <span class="status">{{ order.status }}</span>
+    </div>
+    {% for item in order.items.all %}
+      <div class="summary-row"><span>{{ item.product_name }} × {{ item.quantity }}</span><strong>₹{{ item.price }}</strong></div>
+    {% endfor %}
+    <hr>
+    <div class="summary-row total"><span>Order total</span><strong>₹{{ order.total_amount }}</strong></div>
+    <p class="muted">Payment: {{ order.payment_status }}</p>
+  </section>
+  {% endfor %}
+{% else %}
+  <div class="empty-state"><p>You have not placed any orders yet.</p><a class="button" href="{% url 'home' %}">Start shopping</a></div>
+{% endif %}
+{% endblock %}

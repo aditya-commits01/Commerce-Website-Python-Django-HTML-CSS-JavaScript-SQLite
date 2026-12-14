@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Login | ShopEase{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <h1>Welcome back</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% if form.errors %}<p class="error-text">Username or password is incorrect.</p>{% endif %}
+    {% for field in form %}
+      <div class="form-field">{{ field.label_tag }}{{ field }}</div>
+    {% endfor %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit">Login</button>
+  </form>
+  <p>New here? <a href="{% url 'signup' %}">Create an account</a></p>
+</div>
+{% endblock %}
